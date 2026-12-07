@@ -1,0 +1,1569 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/krr/career-guidance.owl"
+         xmlns="http://www.semanticweb.org/krr/career-guidance.owl#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/krr/career-guidance.owl"/>
+
+<owl:ObjectProperty rdf:about="#requiresSkill">
+  <rdfs:domain rdf:resource="#Career"/>
+  <rdfs:range rdf:resource="#Skill"/>
+  <owl:inverseOf rdf:resource="#isRequiredBy"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#prefersSkill">
+  <rdfs:domain rdf:resource="#Career"/>
+  <rdfs:range rdf:resource="#Skill"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isRequiredBy">
+  <rdfs:domain rdf:resource="#Skill"/>
+  <rdfs:range rdf:resource="#Career"/>
+  <owl:inverseOf rdf:resource="#requiresSkill"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#acceptsField">
+  <rdfs:domain rdf:resource="#Career"/>
+  <rdfs:range rdf:resource="#FieldOfStudy"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#valuesCertification">
+  <rdfs:domain rdf:resource="#Career"/>
+  <rdfs:range rdf:resource="#Certification"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#belongsToDomain">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Career"/>
+  <rdfs:range rdf:resource="#CareerDomain"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#canProgressTo">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#Career"/>
+  <rdfs:range rdf:resource="#Career"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#leadsTo">
+  <rdfs:subPropertyOf rdf:resource="#canProgressTo"/>
+  <rdfs:domain rdf:resource="#Career"/>
+  <rdfs:range rdf:resource="#Career"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#specializationOf">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#Skill"/>
+  <rdfs:range rdf:resource="#Skill"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#certifiesSkill">
+  <rdfs:domain rdf:resource="#Certification"/>
+  <rdfs:range rdf:resource="#Skill"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inField">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Qualification"/>
+  <rdfs:range rdf:resource="#FieldOfStudy"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSkill">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="#Skill"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasQualification">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="#Qualification"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#holdsCertification">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="#Certification"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#interestedIn">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="#CareerDomain"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#interestAlignedWith">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="#Career"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#qualifiesFor">
+  <rdfs:domain rdf:resource="#Student"/>
+  <rdfs:range rdf:resource="#Career"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#degreeLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Qualification"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#minDegreeLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Career"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#careerLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Career"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Person">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Student">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Career">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Skill">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TechnicalSkill">
+  <rdfs:subClassOf rdf:resource="#Skill"/>
+  <owl:disjointWith rdf:resource="#SoftSkill"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SoftSkill">
+  <rdfs:subClassOf rdf:resource="#Skill"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Qualification">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FieldOfStudy">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Certification">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CareerDomain">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EntryLevelCareer">
+  <rdfs:subClassOf rdf:resource="#Career"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Career"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#careerLevel"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Entry</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#SeniorLevelCareer">
+  <rdfs:subClassOf rdf:resource="#Career"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Career"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#careerLevel"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Senior</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#GraduateDegreeCareer">
+  <rdfs:subClassOf rdf:resource="#Career"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Career"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#minDegreeLevel"/>
+          <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</owl:hasValue>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#SoftwareDevelopment">
+  <rdf:type rdf:resource="#CareerDomain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Software Development</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DataAndAI">
+  <rdf:type rdf:resource="#CareerDomain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Data &amp; Artificial Intelligence</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cybersecurity">
+  <rdf:type rdf:resource="#CareerDomain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cybersecurity</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CloudAndInfrastructure">
+  <rdf:type rdf:resource="#CareerDomain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloud &amp; Infrastructure</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DesignAndUX">
+  <rdf:type rdf:resource="#CareerDomain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Design &amp; User Experience</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BusinessAndManagement">
+  <rdf:type rdf:resource="#CareerDomain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Business &amp; Management</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Research">
+  <rdf:type rdf:resource="#CareerDomain"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Research &amp; Academia</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ComputingField">
+  <rdf:type rdf:resource="#FieldOfStudy"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Computing (CS / SE / IT)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AIDataField">
+  <rdf:type rdf:resource="#FieldOfStudy"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AI &amp; Data Science</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MathStatsField">
+  <rdf:type rdf:resource="#FieldOfStudy"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mathematics &amp; Statistics</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EngineeringField">
+  <rdf:type rdf:resource="#FieldOfStudy"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Engineering (EE / CE)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CyberField">
+  <rdf:type rdf:resource="#FieldOfStudy"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cybersecurity</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BusinessField">
+  <rdf:type rdf:resource="#FieldOfStudy"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Business &amp; Management</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DesignField">
+  <rdf:type rdf:resource="#FieldOfStudy"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Design &amp; Media</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PreEngineeringField">
+  <rdf:type rdf:resource="#FieldOfStudy"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pre-Engineering / ICS</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Python">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#Programming"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Java">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#Programming"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Java</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#JavaScript">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#Programming"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">JavaScript</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CPlusPlus">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#Programming"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C++</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Programming">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Programming</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DataStructuresAlgorithms">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Data Structures &amp; Algorithms</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SQL">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#Databases"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SQL</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Databases">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Databases</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Git">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Git / Version Control</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SoftwareTesting">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Software Testing</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HTMLCSS">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#FrontendDevelopment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HTML &amp; CSS</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#React">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#FrontendDevelopment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">React</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FrontendDevelopment">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#WebDevelopment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Frontend Development</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NodeJS">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#BackendDevelopment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Node.js</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Django">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#BackendDevelopment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Django</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RESTAPIs">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#BackendDevelopment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">REST APIs</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BackendDevelopment">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#WebDevelopment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Backend Development</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WebDevelopment">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Web Development</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Statistics">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#Mathematics"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Statistics</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LinearAlgebra">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#Mathematics"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Linear Algebra</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Mathematics">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mathematics</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pandas">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#DataAnalysis"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pandas</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Excel">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#DataAnalysis"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Excel</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DataAnalysis">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Data Analysis</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PowerBI">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#DataVisualization"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Power BI</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tableau">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#DataVisualization"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tableau</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DataVisualization">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Data Visualization</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ScikitLearn">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#MachineLearning"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">scikit-learn</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MachineLearning">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Machine Learning</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PyTorch">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#DeepLearning"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PyTorch</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TensorFlow">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#DeepLearning"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TensorFlow</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DeepLearning">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#MachineLearning"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Deep Learning</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NLP">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#DeepLearning"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Natural Language Processing</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LLMEngineering">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#NLP"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">LLMs &amp; Prompt Engineering</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ComputerVision">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#DeepLearning"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Computer Vision</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Spark">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#DataPipelines"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Apache Spark</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DataPipelines">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Data Pipelines / ETL</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MLOps">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MLOps</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Linux">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Linux</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Docker">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#Containerization"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Docker</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Kubernetes">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#Containerization"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kubernetes</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Containerization">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Containerization</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AWS">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#CloudComputing"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AWS</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Azure">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#CloudComputing"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Microsoft Azure</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CloudComputing">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloud Computing</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CICD">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CI/CD</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Networking">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Computer Networking</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NetworkSecurity">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#SecurityFundamentals"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Network Security</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PenetrationTesting">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#SecurityFundamentals"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Penetration Testing</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SecurityFundamentals">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Security Fundamentals</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cryptography">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#SecurityFundamentals"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cryptography</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Figma">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <specializationOf rdf:resource="#UIDesign"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Figma</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#UIDesign">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">UI Design</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#UserResearch">
+  <rdf:type rdf:resource="#TechnicalSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">User Research</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Communication">
+  <rdf:type rdf:resource="#SoftSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Communication</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ProblemSolving">
+  <rdf:type rdf:resource="#SoftSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Problem Solving</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Teamwork">
+  <rdf:type rdf:resource="#SoftSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Teamwork</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Leadership">
+  <rdf:type rdf:resource="#SoftSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Leadership</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ProjectManagement">
+  <rdf:type rdf:resource="#SoftSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Project Management</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agile">
+  <rdf:type rdf:resource="#SoftSkill"/>
+  <specializationOf rdf:resource="#ProjectManagement"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Agile / Scrum</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ResearchWriting">
+  <rdf:type rdf:resource="#SoftSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Research &amp; Academic Writing</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CriticalThinking">
+  <rdf:type rdf:resource="#SoftSkill"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Critical Thinking</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ICS_Intermediate">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#PreEngineeringField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ICS / FSc Pre-Engineering (Intermediate)</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BS_ComputerScience">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#ComputingField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BS Computer Science</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BS_SoftwareEngineering">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#ComputingField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BS Software Engineering</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BS_InformationTechnology">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#ComputingField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BS Information Technology</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BS_ArtificialIntelligence">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#AIDataField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BS Artificial Intelligence</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BS_DataScience">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#AIDataField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BS Data Science</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BS_Cybersecurity">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#CyberField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BS Cybersecurity</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BS_Mathematics">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#MathStatsField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BS Mathematics</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BS_Statistics">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#MathStatsField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BS Statistics</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BE_ElectricalEngineering">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#EngineeringField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BE Electrical Engineering</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BBA">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#BusinessField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BBA (Business Administration)</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BDes_Design">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#DesignField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bachelor of Design</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MS_ComputerScience">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#ComputingField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MS Computer Science</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MS_ArtificialIntelligence">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#AIDataField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MS Artificial Intelligence</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MBA">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#BusinessField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MBA</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PhD_ComputerScience">
+  <rdf:type rdf:resource="#Qualification"/>
+  <inField rdf:resource="#ComputingField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PhD Computer Science / AI</rdfs:label>
+  <degreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</degreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AWS_CloudPractitioner">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#AWS"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AWS Certified Cloud Practitioner</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AWS_SolutionsArchitect">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#Networking"/>
+  <certifiesSkill rdf:resource="#AWS"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AWS Certified Solutions Architect – Associate</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Azure_AZ900">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#Azure"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Microsoft Azure Fundamentals (AZ-900)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Azure_AI102">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#Azure"/>
+  <certifiesSkill rdf:resource="#ComputerVision"/>
+  <certifiesSkill rdf:resource="#NLP"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Microsoft Azure AI Engineer (AI-102)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Google_DataAnalytics">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#SQL"/>
+  <certifiesSkill rdf:resource="#DataVisualization"/>
+  <certifiesSkill rdf:resource="#Excel"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Google Data Analytics Certificate</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IBM_DataScience">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#SQL"/>
+  <certifiesSkill rdf:resource="#ScikitLearn"/>
+  <certifiesSkill rdf:resource="#Pandas"/>
+  <certifiesSkill rdf:resource="#Python"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IBM Data Science Professional Certificate</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Microsoft_PL300">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#PowerBI"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Microsoft Power BI Data Analyst (PL-300)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DLAI_DeepLearning">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#TensorFlow"/>
+  <certifiesSkill rdf:resource="#DeepLearning"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DeepLearning.AI Deep Learning Specialization</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Google_MLEngineer">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#MLOps"/>
+  <certifiesSkill rdf:resource="#CloudComputing"/>
+  <certifiesSkill rdf:resource="#MachineLearning"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Google Cloud Professional ML Engineer</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Databricks_DataEngineer">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#DataPipelines"/>
+  <certifiesSkill rdf:resource="#Spark"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Databricks Data Engineer Associate</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CKA_Kubernetes">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#Kubernetes"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Certified Kubernetes Administrator (CKA)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CompTIA_SecurityPlus">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#Cryptography"/>
+  <certifiesSkill rdf:resource="#NetworkSecurity"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CompTIA Security+</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CompTIA_NetworkPlus">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#Networking"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">CompTIA Network+</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CEH">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#PenetrationTesting"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Certified Ethical Hacker (CEH)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Meta_FrontEnd">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#React"/>
+  <certifiesSkill rdf:resource="#JavaScript"/>
+  <certifiesSkill rdf:resource="#HTMLCSS"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Meta Front-End Developer Certificate</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Google_UXDesign">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#UserResearch"/>
+  <certifiesSkill rdf:resource="#Figma"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Google UX Design Certificate</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PSM_I">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#Agile"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Professional Scrum Master I (PSM I)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMP">
+  <rdf:type rdf:resource="#Certification"/>
+  <certifiesSkill rdf:resource="#ProjectManagement"/>
+  <certifiesSkill rdf:resource="#Leadership"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Project Management Professional (PMP)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DataAnalyst">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#DataAndAI"/>
+  <requiresSkill rdf:resource="#SQL"/>
+  <requiresSkill rdf:resource="#DataVisualization"/>
+  <requiresSkill rdf:resource="#Statistics"/>
+  <requiresSkill rdf:resource="#Communication"/>
+  <requiresSkill rdf:resource="#Excel"/>
+  <prefersSkill rdf:resource="#PowerBI"/>
+  <prefersSkill rdf:resource="#Pandas"/>
+  <prefersSkill rdf:resource="#Python"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#AIDataField"/>
+  <acceptsField rdf:resource="#MathStatsField"/>
+  <acceptsField rdf:resource="#BusinessField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#Microsoft_PL300"/>
+  <valuesCertification rdf:resource="#Google_DataAnalytics"/>
+  <leadsTo rdf:resource="#BIAnalyst"/>
+  <leadsTo rdf:resource="#DataScientist"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Data Analyst</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Entry</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BIAnalyst">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#BusinessAndManagement"/>
+  <requiresSkill rdf:resource="#SQL"/>
+  <requiresSkill rdf:resource="#PowerBI"/>
+  <requiresSkill rdf:resource="#Communication"/>
+  <requiresSkill rdf:resource="#DataAnalysis"/>
+  <prefersSkill rdf:resource="#ProjectManagement"/>
+  <prefersSkill rdf:resource="#Excel"/>
+  <prefersSkill rdf:resource="#Tableau"/>
+  <acceptsField rdf:resource="#AIDataField"/>
+  <acceptsField rdf:resource="#BusinessField"/>
+  <acceptsField rdf:resource="#MathStatsField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#Microsoft_PL300"/>
+  <valuesCertification rdf:resource="#Google_DataAnalytics"/>
+  <leadsTo rdf:resource="#ITProjectManager"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Business Intelligence Analyst</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mid</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DataScientist">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#DataAndAI"/>
+  <requiresSkill rdf:resource="#SQL"/>
+  <requiresSkill rdf:resource="#MachineLearning"/>
+  <requiresSkill rdf:resource="#Python"/>
+  <requiresSkill rdf:resource="#Statistics"/>
+  <requiresSkill rdf:resource="#DataAnalysis"/>
+  <prefersSkill rdf:resource="#Communication"/>
+  <prefersSkill rdf:resource="#ScikitLearn"/>
+  <prefersSkill rdf:resource="#DataVisualization"/>
+  <prefersSkill rdf:resource="#DeepLearning"/>
+  <acceptsField rdf:resource="#AIDataField"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#MathStatsField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#DLAI_DeepLearning"/>
+  <valuesCertification rdf:resource="#IBM_DataScience"/>
+  <leadsTo rdf:resource="#AIResearchScientist"/>
+  <leadsTo rdf:resource="#MLEngineer"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Data Scientist</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mid</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MLEngineer">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#DataAndAI"/>
+  <requiresSkill rdf:resource="#MachineLearning"/>
+  <requiresSkill rdf:resource="#Python"/>
+  <requiresSkill rdf:resource="#Git"/>
+  <requiresSkill rdf:resource="#DeepLearning"/>
+  <requiresSkill rdf:resource="#LinearAlgebra"/>
+  <prefersSkill rdf:resource="#MLOps"/>
+  <prefersSkill rdf:resource="#CloudComputing"/>
+  <prefersSkill rdf:resource="#PyTorch"/>
+  <prefersSkill rdf:resource="#DataStructuresAlgorithms"/>
+  <prefersSkill rdf:resource="#Docker"/>
+  <acceptsField rdf:resource="#AIDataField"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#MathStatsField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#DLAI_DeepLearning"/>
+  <valuesCertification rdf:resource="#Google_MLEngineer"/>
+  <leadsTo rdf:resource="#AIResearchScientist"/>
+  <leadsTo rdf:resource="#MLOpsEngineer"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Machine Learning Engineer</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mid</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NLPEngineer">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#DataAndAI"/>
+  <requiresSkill rdf:resource="#MachineLearning"/>
+  <requiresSkill rdf:resource="#Python"/>
+  <requiresSkill rdf:resource="#NLP"/>
+  <requiresSkill rdf:resource="#DeepLearning"/>
+  <prefersSkill rdf:resource="#PyTorch"/>
+  <prefersSkill rdf:resource="#CloudComputing"/>
+  <prefersSkill rdf:resource="#LLMEngineering"/>
+  <prefersSkill rdf:resource="#RESTAPIs"/>
+  <acceptsField rdf:resource="#AIDataField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#Azure_AI102"/>
+  <valuesCertification rdf:resource="#DLAI_DeepLearning"/>
+  <leadsTo rdf:resource="#AIResearchScientist"/>
+  <leadsTo rdf:resource="#MLOpsEngineer"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">NLP / LLM Engineer</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mid</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ComputerVisionEngineer">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#DataAndAI"/>
+  <requiresSkill rdf:resource="#LinearAlgebra"/>
+  <requiresSkill rdf:resource="#Python"/>
+  <requiresSkill rdf:resource="#ComputerVision"/>
+  <requiresSkill rdf:resource="#DeepLearning"/>
+  <prefersSkill rdf:resource="#TensorFlow"/>
+  <prefersSkill rdf:resource="#PyTorch"/>
+  <prefersSkill rdf:resource="#CPlusPlus"/>
+  <acceptsField rdf:resource="#AIDataField"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#Azure_AI102"/>
+  <valuesCertification rdf:resource="#DLAI_DeepLearning"/>
+  <leadsTo rdf:resource="#AIResearchScientist"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Computer Vision Engineer</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mid</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AIResearchScientist">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#Research"/>
+  <requiresSkill rdf:resource="#Mathematics"/>
+  <requiresSkill rdf:resource="#MachineLearning"/>
+  <requiresSkill rdf:resource="#Python"/>
+  <requiresSkill rdf:resource="#ResearchWriting"/>
+  <requiresSkill rdf:resource="#DeepLearning"/>
+  <prefersSkill rdf:resource="#PyTorch"/>
+  <prefersSkill rdf:resource="#ComputerVision"/>
+  <prefersSkill rdf:resource="#NLP"/>
+  <prefersSkill rdf:resource="#CriticalThinking"/>
+  <acceptsField rdf:resource="#AIDataField"/>
+  <acceptsField rdf:resource="#MathStatsField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AI Research Scientist</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Senior</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DataEngineer">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#DataAndAI"/>
+  <requiresSkill rdf:resource="#SQL"/>
+  <requiresSkill rdf:resource="#DataPipelines"/>
+  <requiresSkill rdf:resource="#Python"/>
+  <requiresSkill rdf:resource="#CloudComputing"/>
+  <prefersSkill rdf:resource="#Linux"/>
+  <prefersSkill rdf:resource="#Spark"/>
+  <prefersSkill rdf:resource="#Databases"/>
+  <prefersSkill rdf:resource="#Docker"/>
+  <acceptsField rdf:resource="#AIDataField"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#AWS_CloudPractitioner"/>
+  <valuesCertification rdf:resource="#Databricks_DataEngineer"/>
+  <leadsTo rdf:resource="#CloudArchitect"/>
+  <leadsTo rdf:resource="#MLOpsEngineer"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Data Engineer</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mid</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MLOpsEngineer">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#CloudAndInfrastructure"/>
+  <requiresSkill rdf:resource="#CloudComputing"/>
+  <requiresSkill rdf:resource="#Python"/>
+  <requiresSkill rdf:resource="#MachineLearning"/>
+  <requiresSkill rdf:resource="#CICD"/>
+  <requiresSkill rdf:resource="#Docker"/>
+  <prefersSkill rdf:resource="#Linux"/>
+  <prefersSkill rdf:resource="#MLOps"/>
+  <prefersSkill rdf:resource="#Kubernetes"/>
+  <acceptsField rdf:resource="#AIDataField"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#Google_MLEngineer"/>
+  <valuesCertification rdf:resource="#CKA_Kubernetes"/>
+  <leadsTo rdf:resource="#CloudArchitect"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">MLOps Engineer</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Senior</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BackendDeveloper">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#SoftwareDevelopment"/>
+  <requiresSkill rdf:resource="#BackendDevelopment"/>
+  <requiresSkill rdf:resource="#Git"/>
+  <requiresSkill rdf:resource="#Databases"/>
+  <requiresSkill rdf:resource="#Programming"/>
+  <requiresSkill rdf:resource="#DataStructuresAlgorithms"/>
+  <prefersSkill rdf:resource="#Linux"/>
+  <prefersSkill rdf:resource="#SoftwareTesting"/>
+  <prefersSkill rdf:resource="#RESTAPIs"/>
+  <prefersSkill rdf:resource="#Docker"/>
+  <acceptsField rdf:resource="#AIDataField"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#AWS_CloudPractitioner"/>
+  <leadsTo rdf:resource="#FullStackDeveloper"/>
+  <leadsTo rdf:resource="#DevOpsEngineer"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Backend Developer</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Entry</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FrontendDeveloper">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#SoftwareDevelopment"/>
+  <requiresSkill rdf:resource="#React"/>
+  <requiresSkill rdf:resource="#HTMLCSS"/>
+  <requiresSkill rdf:resource="#JavaScript"/>
+  <requiresSkill rdf:resource="#Git"/>
+  <prefersSkill rdf:resource="#Communication"/>
+  <prefersSkill rdf:resource="#UIDesign"/>
+  <prefersSkill rdf:resource="#SoftwareTesting"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#DesignField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <acceptsField rdf:resource="#PreEngineeringField"/>
+  <valuesCertification rdf:resource="#Meta_FrontEnd"/>
+  <leadsTo rdf:resource="#UIUXDesigner"/>
+  <leadsTo rdf:resource="#FullStackDeveloper"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Frontend Developer</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Entry</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FullStackDeveloper">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#SoftwareDevelopment"/>
+  <requiresSkill rdf:resource="#BackendDevelopment"/>
+  <requiresSkill rdf:resource="#FrontendDevelopment"/>
+  <requiresSkill rdf:resource="#Databases"/>
+  <requiresSkill rdf:resource="#Git"/>
+  <requiresSkill rdf:resource="#JavaScript"/>
+  <prefersSkill rdf:resource="#CloudComputing"/>
+  <prefersSkill rdf:resource="#React"/>
+  <prefersSkill rdf:resource="#NodeJS"/>
+  <prefersSkill rdf:resource="#Docker"/>
+  <acceptsField rdf:resource="#AIDataField"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#AWS_CloudPractitioner"/>
+  <valuesCertification rdf:resource="#Meta_FrontEnd"/>
+  <leadsTo rdf:resource="#CloudArchitect"/>
+  <leadsTo rdf:resource="#ITProjectManager"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Full Stack Developer</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mid</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DevOpsEngineer">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#CloudAndInfrastructure"/>
+  <requiresSkill rdf:resource="#CloudComputing"/>
+  <requiresSkill rdf:resource="#Git"/>
+  <requiresSkill rdf:resource="#Linux"/>
+  <requiresSkill rdf:resource="#CICD"/>
+  <requiresSkill rdf:resource="#Docker"/>
+  <prefersSkill rdf:resource="#Networking"/>
+  <prefersSkill rdf:resource="#Python"/>
+  <prefersSkill rdf:resource="#Kubernetes"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#CyberField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#AWS_SolutionsArchitect"/>
+  <valuesCertification rdf:resource="#CKA_Kubernetes"/>
+  <leadsTo rdf:resource="#CloudArchitect"/>
+  <leadsTo rdf:resource="#MLOpsEngineer"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DevOps Engineer</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mid</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CloudArchitect">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#CloudAndInfrastructure"/>
+  <requiresSkill rdf:resource="#Networking"/>
+  <requiresSkill rdf:resource="#CloudComputing"/>
+  <requiresSkill rdf:resource="#SecurityFundamentals"/>
+  <requiresSkill rdf:resource="#Communication"/>
+  <requiresSkill rdf:resource="#Containerization"/>
+  <prefersSkill rdf:resource="#Azure"/>
+  <prefersSkill rdf:resource="#AWS"/>
+  <prefersSkill rdf:resource="#Leadership"/>
+  <prefersSkill rdf:resource="#Kubernetes"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#CyberField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#AWS_SolutionsArchitect"/>
+  <valuesCertification rdf:resource="#Azure_AZ900"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cloud Solutions Architect</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Senior</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CybersecurityAnalyst">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#Cybersecurity"/>
+  <requiresSkill rdf:resource="#Networking"/>
+  <requiresSkill rdf:resource="#Linux"/>
+  <requiresSkill rdf:resource="#SecurityFundamentals"/>
+  <requiresSkill rdf:resource="#NetworkSecurity"/>
+  <prefersSkill rdf:resource="#Communication"/>
+  <prefersSkill rdf:resource="#Python"/>
+  <prefersSkill rdf:resource="#Cryptography"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#CyberField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#CompTIA_NetworkPlus"/>
+  <valuesCertification rdf:resource="#CompTIA_SecurityPlus"/>
+  <leadsTo rdf:resource="#CloudArchitect"/>
+  <leadsTo rdf:resource="#PenetrationTester"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cybersecurity Analyst</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Entry</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PenetrationTester">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#Cybersecurity"/>
+  <requiresSkill rdf:resource="#Networking"/>
+  <requiresSkill rdf:resource="#Programming"/>
+  <requiresSkill rdf:resource="#Linux"/>
+  <requiresSkill rdf:resource="#PenetrationTesting"/>
+  <prefersSkill rdf:resource="#Python"/>
+  <prefersSkill rdf:resource="#Cryptography"/>
+  <prefersSkill rdf:resource="#NetworkSecurity"/>
+  <acceptsField rdf:resource="#CyberField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#CEH"/>
+  <valuesCertification rdf:resource="#CompTIA_SecurityPlus"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Penetration Tester</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mid</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#UIUXDesigner">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#DesignAndUX"/>
+  <requiresSkill rdf:resource="#Communication"/>
+  <requiresSkill rdf:resource="#UserResearch"/>
+  <requiresSkill rdf:resource="#UIDesign"/>
+  <prefersSkill rdf:resource="#HTMLCSS"/>
+  <prefersSkill rdf:resource="#Figma"/>
+  <prefersSkill rdf:resource="#CriticalThinking"/>
+  <acceptsField rdf:resource="#PreEngineeringField"/>
+  <acceptsField rdf:resource="#BusinessField"/>
+  <acceptsField rdf:resource="#DesignField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#Google_UXDesign"/>
+  <leadsTo rdf:resource="#ITProjectManager"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">UI/UX Designer</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Entry</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</minDegreeLevel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ITProjectManager">
+  <rdf:type rdf:resource="#Career"/>
+  <belongsToDomain rdf:resource="#BusinessAndManagement"/>
+  <requiresSkill rdf:resource="#ProjectManagement"/>
+  <requiresSkill rdf:resource="#Communication"/>
+  <requiresSkill rdf:resource="#Leadership"/>
+  <requiresSkill rdf:resource="#Agile"/>
+  <prefersSkill rdf:resource="#ProblemSolving"/>
+  <prefersSkill rdf:resource="#Teamwork"/>
+  <prefersSkill rdf:resource="#DataAnalysis"/>
+  <acceptsField rdf:resource="#EngineeringField"/>
+  <acceptsField rdf:resource="#BusinessField"/>
+  <acceptsField rdf:resource="#AIDataField"/>
+  <acceptsField rdf:resource="#ComputingField"/>
+  <valuesCertification rdf:resource="#PSM_I"/>
+  <valuesCertification rdf:resource="#PMP"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IT Project Manager</rdfs:label>
+  <careerLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Senior</careerLevel>
+  <minDegreeLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</minDegreeLevel>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#s"/>
+
+<swrl:Variable rdf:about="urn:swrl#x"/>
+
+<swrl:Variable rdf:about="urn:swrl#y"/>
+
+<swrl:Variable rdf:about="urn:swrl#c"/>
+
+<swrl:Variable rdf:about="urn:swrl#k"/>
+
+<swrl:Variable rdf:about="urn:swrl#d"/>
+
+<swrl:Variable rdf:about="urn:swrl#q"/>
+
+<swrl:Variable rdf:about="urn:swrl#f"/>
+
+<swrl:Variable rdf:about="urn:swrl#l"/>
+
+<swrl:Variable rdf:about="urn:swrl#m"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Student"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#hasQualification"/>
+              <swrl:argument1 rdf:resource="urn:swrl#s"/>
+              <swrl:argument2 rdf:resource="urn:swrl#q"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#inField"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#q"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#f"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:ClassAtom>
+                      <swrl:classPredicate rdf:resource="#Career"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#c"/>
+                    </swrl:ClassAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:IndividualPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#acceptsField"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#f"/>
+                        </swrl:IndividualPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:DatavaluedPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#degreeLevel"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#q"/>
+                              <swrl:argument2 rdf:resource="urn:swrl#l"/>
+                            </swrl:DatavaluedPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:DatavaluedPropertyAtom>
+                                  <swrl:propertyPredicate rdf:resource="#minDegreeLevel"/>
+                                  <swrl:argument1 rdf:resource="urn:swrl#c"/>
+                                  <swrl:argument2 rdf:resource="urn:swrl#m"/>
+                                </swrl:DatavaluedPropertyAtom>
+                              </rdf:first>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first>
+                                    <swrl:BuiltinAtom>
+                                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                                      <swrl:arguments>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="urn:swrl#l"/>
+                                          <rdf:rest>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="urn:swrl#m"/>
+                                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                            </rdf:Description>
+                                          </rdf:rest>
+                                        </rdf:Description>
+                                      </swrl:arguments>
+                                    </swrl:BuiltinAtom>
+                                  </rdf:first>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#qualifiesFor"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+          <swrl:argument2 rdf:resource="urn:swrl#c"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R4: Qualification Eligibility</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Student"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#interestedIn"/>
+              <swrl:argument1 rdf:resource="urn:swrl#s"/>
+              <swrl:argument2 rdf:resource="urn:swrl#d"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#Career"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#c"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#belongsToDomain"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#c"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#interestAlignedWith"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+          <swrl:argument2 rdf:resource="urn:swrl#c"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R3: Interest Alignment</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Student"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#holdsCertification"/>
+              <swrl:argument1 rdf:resource="urn:swrl#s"/>
+              <swrl:argument2 rdf:resource="urn:swrl#c"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#certifiesSkill"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#c"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#k"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#hasSkill"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+          <swrl:argument2 rdf:resource="urn:swrl#k"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R2: Certification Evidence</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Student"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#hasSkill"/>
+              <swrl:argument1 rdf:resource="urn:swrl#s"/>
+              <swrl:argument2 rdf:resource="urn:swrl#x"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#specializationOf"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#x"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#y"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#hasSkill"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R1: Skill Generalization</rdfs:label>
+</swrl:Imp>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Person"/>
+    <rdf:Description rdf:about="#Career"/>
+    <rdf:Description rdf:about="#Skill"/>
+    <rdf:Description rdf:about="#Qualification"/>
+    <rdf:Description rdf:about="#FieldOfStudy"/>
+    <rdf:Description rdf:about="#Certification"/>
+    <rdf:Description rdf:about="#CareerDomain"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

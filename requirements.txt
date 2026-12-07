@@ -1,0 +1,4 @@
+owlready2==0.47
+streamlit>=1.50
+pandas
+graphviz
